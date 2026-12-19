@@ -34,5 +34,12 @@ Tritt auch als Gregor Neunkron auf.
 
 ## Aufträge
 
+## Aktuelle Maßnahmen
+
+- Glimmer ließ Wachen in den Schutzhäusern von [[Provinzen/Bolumia|Bolumia]] stationieren.
+- Die Wachen erheben Einlassgebühren für Reisende und Karawanen.
+- Offiziell sollen die Einnahmen Löcher im Provinzhaushalt schließen und die weitere Bewachung der Straßen finanzieren.
+- Tatsächlich verschärft die Maßnahme die wirtschaftliche Belastung der Händler, schwächt das Vertrauen in Haus Bolum und lenkt von Glimmers eigener Veruntreuung ab.
+
 ## Lore
 [[Glimmers Intriegen]]

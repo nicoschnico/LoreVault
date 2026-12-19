@@ -1,6 +1,6 @@
 {
   "collapse-filter": false,
-  "search": "elowen vos",
+  "search": "",
   "showTags": false,
   "showAttachments": false,
   "hideUnresolved": false,
@@ -123,6 +123,6 @@
   "repelStrength": 20,
   "linkStrength": 1,
   "linkDistance": 30,
-  "scale": 0.8954062793161236,
+  "scale": 0.1552843298458216,
   "close": false
 }

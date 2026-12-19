@@ -208,6 +208,7 @@ Die Spieler können die Lieferung verschieben, Yolanda begleiten, das Treffen be
 - Es gibt Indizien dafür, dass der [[Shadow Mastiff]] zu einer Person mit Flügeln gehört. Die genaue Verbindung und Identität dieser Person sind noch offen.
 - Bei der Befragung von [[Wilbur Windhut]] erfuhr die Gruppe, dass der Kutscher Lukas nachts wie besessen mit den wertvollsten Handelsgütern die Sicherheit des Schutzhauses verlassen hatte.
 - Wilbur berichtete außerdem, dass die Karawanenbegleitung draußen vom Shadow Mastiff getötet wurde.
+- Lukas wurde bei dem Überfall getötet.
 
 #### Entscheidungen und Begegnungen
 - Die Gruppe bekämpfte den Shadow Mastiff.
@@ -219,9 +220,9 @@ Die Spieler können die Lieferung verschieben, Yolanda begleiten, das Treffen be
 - Das Schicksal des Succubus ist offen.
 
 #### Beweise, Belohnung und Kontakte
-- Wilburs Aussage liefert eine Spur zu Lukas, den nächtlichen Abfahrten mit den wertvollsten Gütern und dem Tod der Karawanenbegleitung.
+- Wilburs Aussage liefert Hinweise auf den nächtlichen Verlust der wertvollsten Güter und den Tod der Karawanenbegleitung.
 
 #### Konsequenzen und nächste Session
-- Die Gruppe kann die Verbindung zwischen Lukas, den gestohlenen Informationen und den Überfällen weiter untersuchen.
+- Die Gruppe kann die Verbindung zwischen den gestohlenen Informationen und den Überfällen weiter untersuchen.
 - Die Indizien zum Shadow Mastiff weisen auf eine noch unbekannte Person mit Flügeln hin.
 - Mareks Motiv gegen Yolanda sowie Yolandas Zustand bleiben offene Ermittlungsansätze.

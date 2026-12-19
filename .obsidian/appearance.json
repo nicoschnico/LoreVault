@@ -1,5 +1,6 @@
 {
   "enabledCssSnippets": [
     "HideProperties"
-  ]
+  ],
+  "showRibbon": true
 }

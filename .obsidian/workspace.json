@@ -69,12 +69,24 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Quests/active/Zollhausleck von Vorbolin.md",
+                "file": "Orte/Palast.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Zollhausleck von Vorbolin"
+              "title": "Palast"
+            }
+          },
+          {
+            "id": "25e95adcc08dfe30",
+            "type": "leaf",
+            "state": {
+              "type": "release-notes",
+              "state": {
+                "currentVersion": "1.15.1"
+              },
+              "icon": "lucide-book-up",
+              "title": "Release Notes 1.15.1"
             }
           },
           {
@@ -120,7 +132,7 @@
             }
           }
         ],
-        "currentTab": 4
+        "currentTab": 5
       }
     ],
     "direction": "vertical"
@@ -175,8 +187,7 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -299,12 +310,15 @@
       "ai_llm:Local LLM Chat": false
     }
   },
-  "active": "26db3022713cfe81",
+  "active": "25e95adcc08dfe30",
   "lastOpenFiles": [
+    "Orte/Salbolin/PoIs/Die Morgenglocke.md",
+    "Orte/Salbolin/PoIs/Die Abendglocke.md",
+    "Rassen/Monstrosities/Giant Parasect (Large).md",
+    "Quests/active/Zollhausleck von Vorbolin.md",
     "Sessions/17_10_26 - Zollhausleck von Vorbolin.md",
     "NPCs/Vorbolin/Yolanda Bauernfreund.md",
     "Städte/Salbolin/Struktur von Salbolin.md",
-    "Quests/active/Zollhausleck von Vorbolin.md",
     "Orte/Underdark/Pilzbiom.md",
     "NPCs/Salbolin/Terren Valis.md",
     "NPCs/Salbolin/Elowen Voss.md",
@@ -324,10 +338,7 @@
     "Orte/Underdark/Schwefelbrunnen.md",
     "Orte/Underdark/Vermessungsstollen.md",
     "Items/Runen/Mondlichtrune.md",
-    "Items/Runen/Rune des Steinsprechs.md",
-    "Fraktionen/Myzelzirkel.md",
     "Untitled 3.base",
-    "Rassen/Monstrosities/Giant Parasect (Large).md",
     "assets",
     "Misc/Images/kristallechse.png",
     "Rassen/Monstrosities/assets",
