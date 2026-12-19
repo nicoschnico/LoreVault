@@ -14,6 +14,7 @@ commonraces: "#Mensch"
 religion: 
 exports: ["[[Salz]]"]
 imports: ["[[Holz]]", "[[Eisen]]"]
+economy_state: "[[Spiglia - Dorfzustand]]"
 ---
 
 > [!infobox]
@@ -48,7 +49,7 @@ imports: ["[[Holz]]", "[[Eisen]]"]
 
 
 ## Overview
-Placeholder
+Der wirtschaftliche Zustand wird in [[Spiglia - Dorfzustand]] geführt. Spiglia betreibt eine [[Salzmine]]; Kosten, Einnahmen und der daraus abgeleitete Nettogewinn werden ausschließlich in den Wirtschaftsstammdaten gepflegt.
 ## Notable NPCs
 [[Bruno Schmied]]
 [[Rimur Schmetterschlag]]

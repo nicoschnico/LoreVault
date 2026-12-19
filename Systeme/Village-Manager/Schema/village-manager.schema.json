@@ -1,0 +1,430 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "village-manager.schema.json",
+  "title": "Village Manager structured frontmatter",
+  "type": "object",
+  "required": ["id", "schema", "kind", "name", "version", "status"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(economy\\.(industry|building|upgrade|resource|synergy|flow|skill)\\.[a-z0-9][a-z0-9.-]*|village\\.(state|turn)\\.[a-z0-9][a-z0-9.-]*|system\\.village-manager([.][a-z0-9-]+)*)$"
+    },
+    "schema": { "type": "string" },
+    "kind": {
+      "enum": [
+        "industry",
+        "building",
+        "upgrade",
+        "resource",
+        "synergy",
+        "flow_catalog",
+        "village_state",
+        "village_turn",
+        "system-documentation",
+        "system-rules"
+      ]
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": ["string", "null"] },
+    "version": { "type": "integer", "minimum": 1 },
+    "status": { "enum": ["active", "draft", "deprecated", "archived"] },
+    "currency": { "enum": ["GM"] },
+    "extensions": { "type": "object" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "enum": ["industry"] } }, "required": ["kind"] },
+      "then": { "$ref": "#/$defs/industry" }
+    },
+    {
+      "if": { "properties": { "kind": { "enum": ["building"] } }, "required": ["kind"] },
+      "then": { "$ref": "#/$defs/building" }
+    },
+    {
+      "if": { "properties": { "kind": { "enum": ["upgrade"] } }, "required": ["kind"] },
+      "then": { "$ref": "#/$defs/upgrade" }
+    },
+    {
+      "if": { "properties": { "kind": { "enum": ["resource"] } }, "required": ["kind"] },
+      "then": { "$ref": "#/$defs/resource" }
+    },
+    {
+      "if": { "properties": { "kind": { "enum": ["synergy"] } }, "required": ["kind"] },
+      "then": { "$ref": "#/$defs/synergy" }
+    },
+    {
+      "if": { "properties": { "kind": { "enum": ["village_state"] } }, "required": ["kind"] },
+      "then": { "$ref": "#/$defs/villageState" }
+    },
+    {
+      "if": { "properties": { "kind": { "enum": ["village_turn"] } }, "required": ["kind"] },
+      "then": { "$ref": "#/$defs/villageTurn" }
+    },
+    {
+      "if": { "properties": { "kind": { "enum": ["flow_catalog"] } }, "required": ["kind"] },
+      "then": { "$ref": "#/$defs/flowCatalog" }
+    }
+  ],
+  "$defs": {
+    "nullableNumber": { "type": ["number", "null"] },
+    "reference": {
+      "type": "object",
+      "required": ["ref_kind", "ref_id"],
+      "properties": {
+        "ref_kind": { "enum": ["industry", "building", "upgrade", "resource", "synergy", "skill", "event", "village", "state"] },
+        "ref_id": { "type": "string", "minLength": 1 },
+        "minimum_level": { "type": ["integer", "null"], "minimum": 1 },
+        "test": { "enum": ["exists", "not_exists", "level_at_least", "minimum_quantity", "flag", "open"] },
+        "value": {}
+      }
+    },
+    "skilledWorkforceNeed": {
+      "type": "object",
+      "required": ["skill_ref", "quantity", "status"],
+      "properties": {
+        "skill_ref": { "type": "string", "pattern": "^economy\\.skill\\.[a-z0-9.-]+$" },
+        "quantity": { "$ref": "#/$defs/nullableNumber" },
+        "status": { "enum": ["open", "confirmed", "obsolete"] }
+      }
+    },
+    "workforceNeed": {
+      "type": "object",
+      "required": ["unskilled", "skilled"],
+      "properties": {
+        "unskilled": { "$ref": "#/$defs/nullableNumber" },
+        "skilled": { "type": "array", "items": { "$ref": "#/$defs/skilledWorkforceNeed" } }
+      }
+    },
+    "capacity": {
+      "type": "object",
+      "required": ["resource_ref", "value", "unit", "basis", "status"],
+      "properties": {
+        "resource_ref": { "type": "string", "pattern": "^economy\\.resource\\.[a-z0-9.-]+$" },
+        "value": { "$ref": "#/$defs/nullableNumber" },
+        "unit": { "type": ["string", "null"] },
+        "basis": { "enum": ["day", "economic_period", "month", "unit"] },
+        "status": { "enum": ["open", "confirmed", "obsolete"] }
+      }
+    },
+    "duration": {
+      "type": "object",
+      "required": ["value", "unit", "status"],
+      "properties": {
+        "value": { "$ref": "#/$defs/nullableNumber" },
+        "unit": { "enum": ["day", "economic_period", "month", "project"] },
+        "status": { "enum": ["open", "confirmed", "obsolete"] }
+      }
+    },
+    "money": {
+      "type": "object",
+      "required": ["category_ref", "value", "status", "currency", "occurrence", "basis", "quantity"],
+      "properties": {
+        "category_ref": { "type": "string", "pattern": "^economy\\.flow\\.[a-z0-9-]+$" },
+        "value": { "$ref": "#/$defs/nullableNumber" },
+        "status": { "enum": ["open", "confirmed", "obsolete"] },
+        "currency": { "enum": ["GM"] },
+        "occurrence": { "enum": ["one_time", "recurring", "periodic_income"] },
+        "basis": { "enum": ["day", "economic_period", "month", "project", "unit"] },
+        "quantity": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "moneyList": { "type": "array", "items": { "$ref": "#/$defs/money" } },
+    "effect": {
+      "type": "object",
+      "required": ["target", "operation", "value", "status"],
+      "properties": {
+        "target": { "enum": ["base_profit", "income", "cost", "capacity", "stability", "workforce", "duration", "construction", "maintenance", "risk", "storage", "trade", "flag", "open"] },
+        "target_id": { "type": ["string", "null"] },
+        "operation": { "enum": ["add", "subtract", "multiply", "set", "min", "max", "flag", "open"] },
+        "value": {},
+        "unit": { "type": ["string", "null"] },
+        "basis": { "enum": ["day", "economic_period", "month", "project", "unit", "none"], "default": "economic_period" },
+        "status": { "enum": ["open", "confirmed", "obsolete"] }
+      }
+    },
+    "industryLevel": {
+      "type": "object",
+      "required": ["level", "name", "development_duration", "development_costs", "gross_income", "base_profit", "recurring_costs", "workforce", "production_capacity", "requirements", "improvement_refs", "synergy_refs"],
+      "properties": {
+        "level": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "development_duration": { "$ref": "#/$defs/duration" },
+        "development_costs": { "$ref": "#/$defs/moneyList" },
+        "gross_income": { "$ref": "#/$defs/moneyList" },
+        "base_profit": { "$ref": "#/$defs/moneyList" },
+        "recurring_costs": { "$ref": "#/$defs/moneyList" },
+        "workforce": { "$ref": "#/$defs/workforceNeed" },
+        "production_capacity": { "type": "array", "items": { "$ref": "#/$defs/capacity" } },
+        "requirements": { "type": "array", "items": { "$ref": "#/$defs/reference" } },
+        "improvement_refs": { "type": "array", "items": { "type": "string" } },
+        "synergy_refs": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "buildingLevel": {
+      "type": "object",
+      "required": ["level", "name", "development_duration", "development_costs", "mechanical_benefits", "industry_effects", "requirements"],
+      "properties": {
+        "level": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "development_duration": { "$ref": "#/$defs/duration" },
+        "development_costs": { "$ref": "#/$defs/moneyList" },
+        "mechanical_benefits": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
+        "industry_effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
+        "requirements": { "type": "array", "items": { "$ref": "#/$defs/reference" } }
+      }
+    },
+    "industry": {
+      "type": "object",
+      "required": ["currency", "investment_costs", "construction_costs", "construction_duration", "levels", "requirements", "possible_improvements", "synergies", "vulnerabilities"],
+      "properties": {
+        "currency": { "enum": ["GM"] },
+        "investment_costs": { "$ref": "#/$defs/moneyList" },
+        "construction_costs": { "$ref": "#/$defs/moneyList" },
+        "construction_duration": { "$ref": "#/$defs/duration" },
+        "levels": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/industryLevel" } },
+        "requirements": { "type": "array", "items": { "$ref": "#/$defs/reference" } },
+        "possible_improvements": { "type": "array", "items": { "type": "string" } },
+        "synergies": { "type": "array", "items": { "type": "string" } },
+        "vulnerabilities": { "type": "array", "items": { "$ref": "#/$defs/reference" } }
+      }
+    },
+    "building": {
+      "type": "object",
+      "required": ["currency", "purchase_costs", "construction_costs", "construction_duration", "maintenance_costs", "requirements", "mechanical_benefits", "industry_effects", "levels"],
+      "properties": {
+        "currency": { "enum": ["GM"] },
+        "purchase_costs": { "$ref": "#/$defs/moneyList" },
+        "construction_costs": { "$ref": "#/$defs/moneyList" },
+        "construction_duration": { "$ref": "#/$defs/duration" },
+        "maintenance_costs": { "$ref": "#/$defs/moneyList" },
+        "requirements": { "type": "array", "items": { "$ref": "#/$defs/reference" } },
+        "mechanical_benefits": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
+        "industry_effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
+        "levels": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/buildingLevel" } }
+      }
+    },
+    "upgrade": {
+      "type": "object",
+      "required": ["currency", "targets", "investment_costs", "implementation_duration", "requirements", "effects"],
+      "properties": {
+        "currency": { "enum": ["GM"] },
+        "targets": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/reference" } },
+        "investment_costs": { "$ref": "#/$defs/moneyList" },
+        "implementation_duration": { "$ref": "#/$defs/duration" },
+        "requirements": { "type": "array", "items": { "$ref": "#/$defs/reference" } },
+        "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "required": ["currency", "unit", "production_or_procurement_costs", "sale_prices", "uses", "industry_dependencies", "resource_dependencies"],
+      "properties": {
+        "currency": { "enum": ["GM"] },
+        "unit": { "type": "string", "minLength": 1 },
+        "production_or_procurement_costs": { "$ref": "#/$defs/moneyList" },
+        "sale_prices": { "$ref": "#/$defs/moneyList" },
+        "uses": { "type": "array" },
+        "industry_dependencies": { "type": "array", "items": { "type": "string", "pattern": "^economy\\.industry\\.[a-z0-9.-]+$" } },
+        "resource_dependencies": { "type": "array", "items": { "type": "string", "pattern": "^economy\\.resource\\.[a-z0-9.-]+$" } }
+      }
+    },
+    "synergy": {
+      "type": "object",
+      "required": ["currency", "participants", "requirements", "calculation", "effects"],
+      "properties": {
+        "currency": { "enum": ["GM"] },
+        "participants": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/reference" } },
+        "requirements": { "type": "array", "items": { "$ref": "#/$defs/reference" } },
+        "calculation": {
+          "type": "object",
+          "required": ["type", "inputs", "value", "unit", "status"],
+          "properties": {
+            "type": { "enum": ["add", "multiply", "percentage", "per_unit", "min", "max", "open"] },
+            "inputs": { "type": "array", "items": { "type": "string" } },
+            "value": { "$ref": "#/$defs/nullableNumber" },
+            "unit": { "type": ["string", "null"] },
+            "status": { "enum": ["open", "confirmed", "obsolete"] }
+          }
+        },
+        "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } }
+      }
+    },
+    "stateReference": {
+      "type": "object",
+      "required": ["master_ref"],
+      "properties": {
+        "master_ref": { "type": "string", "pattern": "^economy\\.(industry|building|upgrade|resource|synergy)\\.[a-z0-9.-]+$" }
+      }
+    },
+    "stateIndustry": {
+      "allOf": [
+        { "$ref": "#/$defs/stateReference" },
+        {
+          "type": "object",
+          "required": ["level", "workforce_assigned", "assigned_upgrade_refs", "condition"],
+          "properties": {
+            "level": { "type": "integer", "minimum": 1 },
+            "workforce_assigned": { "type": "array" },
+            "assigned_upgrade_refs": { "type": "array", "items": { "type": "string", "pattern": "^economy\\.upgrade\\.[a-z0-9.-]+$" } },
+            "condition": { "enum": ["active", "damaged", "disabled", "under_construction", "open"] }
+          }
+        }
+      ]
+    },
+    "stateLevel": {
+      "allOf": [
+        { "$ref": "#/$defs/stateReference" },
+        {
+          "type": "object",
+          "required": ["level", "condition"],
+          "properties": {
+            "level": { "type": "integer", "minimum": 1 },
+            "condition": { "enum": ["active", "damaged", "disabled", "under_construction", "open"] }
+          }
+        }
+      ]
+    },
+    "stateResource": {
+      "allOf": [
+        { "$ref": "#/$defs/stateReference" },
+        {
+          "type": "object",
+          "required": ["quantity", "reserved", "status"],
+          "properties": {
+            "quantity": { "$ref": "#/$defs/nullableNumber" },
+            "reserved": { "$ref": "#/$defs/nullableNumber" },
+            "status": { "enum": ["open", "confirmed", "damaged"] }
+          }
+        }
+      ]
+    },
+    "stateProject": {
+      "type": "object",
+      "required": ["master_ref", "project_type", "started_at", "remaining_duration", "costs_paid", "condition"],
+      "properties": {
+        "master_ref": { "type": "string" },
+        "project_type": { "enum": ["construct", "upgrade", "develop", "repair", "open"] },
+        "started_at": { "type": ["string", "null"] },
+        "remaining_duration": {
+          "type": ["object", "null"],
+          "required": ["value", "unit", "status"],
+          "properties": {
+            "value": { "$ref": "#/$defs/nullableNumber" },
+            "unit": { "enum": ["day", "economic_period", "month"] },
+            "status": { "enum": ["open", "confirmed", "completed"] }
+          }
+        },
+        "costs_paid": { "type": "array", "items": { "$ref": "#/$defs/money" } },
+        "condition": { "enum": ["planned", "active", "paused", "completed", "cancelled", "open"] }
+      }
+    },
+    "villageState": {
+      "type": "object",
+      "required": ["currency", "economy_master_version", "date", "treasury", "workforce", "industries", "buildings", "upgrades", "resources", "active_projects", "damage", "temporary_effects"],
+      "properties": {
+        "currency": { "enum": ["GM"] },
+        "economy_master_version": { "type": ["string", "integer", "null"] },
+        "date": { "type": "object" },
+        "treasury": { "type": "object" },
+        "workforce": { "type": "object" },
+        "industries": { "type": "array", "items": { "$ref": "#/$defs/stateIndustry" } },
+        "buildings": { "type": "array", "items": { "$ref": "#/$defs/stateLevel" } },
+        "upgrades": { "type": "array", "items": { "$ref": "#/$defs/stateReference" } },
+        "resources": { "type": "array", "items": { "$ref": "#/$defs/stateResource" } },
+        "active_projects": { "type": "array", "items": { "$ref": "#/$defs/stateProject" } },
+        "damage": { "type": "array" },
+        "temporary_effects": { "type": "array" },
+        "last_turn_ref": { "type": ["string", "null"] }
+      }
+    },
+    "roll": {
+      "type": "object",
+      "required": ["id", "period_or_phase", "purpose", "die", "result", "source", "consequence"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^roll\\.[0-9]+$" },
+        "period_or_phase": { "type": "string" },
+        "purpose": { "type": "string" },
+        "die": { "type": "string", "pattern": "^d(4|6|8|10|12|20|100)$" },
+        "result": { "type": ["integer", "null"] },
+        "source": { "enum": ["automatic", "manual"] },
+        "rolled_at": { "type": ["string", "null"] },
+        "consequence": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "die": { "const": "d4" } } },
+          "then": { "properties": { "result": { "type": ["integer", "null"], "minimum": 1, "maximum": 4 } } }
+        },
+        {
+          "if": { "properties": { "die": { "const": "d6" } } },
+          "then": { "properties": { "result": { "type": ["integer", "null"], "minimum": 1, "maximum": 6 } } }
+        },
+        {
+          "if": { "properties": { "die": { "const": "d8" } } },
+          "then": { "properties": { "result": { "type": ["integer", "null"], "minimum": 1, "maximum": 8 } } }
+        },
+        {
+          "if": { "properties": { "die": { "const": "d10" } } },
+          "then": { "properties": { "result": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 } } }
+        },
+        {
+          "if": { "properties": { "die": { "const": "d12" } } },
+          "then": { "properties": { "result": { "type": ["integer", "null"], "minimum": 1, "maximum": 12 } } }
+        },
+        {
+          "if": { "properties": { "die": { "const": "d20" } } },
+          "then": { "properties": { "result": { "type": ["integer", "null"], "minimum": 1, "maximum": 20 } } }
+        },
+        {
+          "if": { "properties": { "die": { "const": "d100" } } },
+          "then": { "properties": { "result": { "type": ["integer", "null"], "minimum": 1, "maximum": 100 } } }
+        }
+      ]
+    },
+    "villageTurn": {
+      "type": "object",
+      "required": ["village_state_ref", "period", "dice_mode", "rolls", "calculation_steps", "state_changes", "summary", "incomplete_items"],
+      "properties": {
+        "village_state_ref": { "type": "string", "pattern": "^village\\.state\\.[a-z0-9.-]+$" },
+        "period": { "type": "object" },
+        "dice_mode": {
+          "type": "object",
+          "required": ["value"],
+          "properties": {
+            "value": { "enum": ["open", "automatic", "manual"] },
+            "selected_at": { "type": ["string", "null"] },
+            "player_selection": { "type": ["string", "null", "boolean"] }
+          }
+        },
+        "rolls": { "type": "array", "items": { "$ref": "#/$defs/roll" } },
+        "calculation_steps": { "type": "array" },
+        "state_changes": { "type": "array" },
+        "summary": { "type": "object" },
+        "incomplete_items": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "flowDefinition": {
+      "type": "object",
+      "required": ["id", "name", "flow_type", "default_occurrence", "default_basis"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^economy\\.flow\\.[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "flow_type": { "enum": ["cost", "income"] },
+        "default_occurrence": { "enum": ["one_time", "recurring", "periodic_income"] },
+        "default_basis": { "enum": ["day", "economic_period", "month", "project", "unit"] }
+      }
+    },
+    "flowCatalog": {
+      "type": "object",
+      "required": ["currency", "flows", "bases", "occurrences"],
+      "properties": {
+        "currency": { "enum": ["GM"] },
+        "flows": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/flowDefinition" } },
+        "bases": { "type": "array", "minItems": 1 },
+        "occurrences": { "type": "array", "minItems": 1 }
+      }
+    }
+  }
+}
